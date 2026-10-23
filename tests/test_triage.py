@@ -1,0 +1,115 @@
+"""Comprehensive Unit Tests for open-clinic-triage."""
+import unittest
+import os
+import sys
+import json
+
+BASE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+sys.path.insert(0, BASE_DIR)
+
+from core.triage_engine import TriageEngine, TriageColor
+
+class TestTriageEngine(unittest.TestCase):
+
+    def test_adult_start_ambulatory_green(self):
+        res = TriageEngine.start_triage(
+            can_walk=True, breathing=True, respiratory_rate=18,
+            radial_pulse_present=True, capillary_refill_seconds=1.2, follows_commands=True
+        )
+        self.assertIn("GREEN", res["color"])
+        self.assertEqual(res["priority_code"], 3)
+
+    def test_adult_start_apnea_deceased_black(self):
+        res = TriageEngine.start_triage(
+            can_walk=False, breathing=False, respiratory_rate=0,
+            radial_pulse_present=False, capillary_refill_seconds=5.0,
+            follows_commands=False, airway_repositioned=True
+        )
+        self.assertIn("BLACK", res["color"])
+        self.assertEqual(res["priority_code"], 4)
+
+    def test_adult_start_tachypnea_red(self):
+        res = TriageEngine.start_triage(
+            can_walk=False, breathing=True, respiratory_rate=36,
+            radial_pulse_present=True, capillary_refill_seconds=1.5, follows_commands=True
+        )
+        self.assertIn("RED", res["color"])
+        self.assertEqual(res["priority_code"], 1)
+
+    def test_adult_start_impaired_perfusion_red(self):
+        res = TriageEngine.start_triage(
+            can_walk=False, breathing=True, respiratory_rate=22,
+            radial_pulse_present=False, capillary_refill_seconds=3.5, follows_commands=True
+        )
+        self.assertIn("RED", res["color"])
+        self.assertEqual(res["priority_code"], 1)
+
+    def test_adult_start_altered_mental_red(self):
+        res = TriageEngine.start_triage(
+            can_walk=False, breathing=True, respiratory_rate=20,
+            radial_pulse_present=True, capillary_refill_seconds=1.5, follows_commands=False
+        )
+        self.assertIn("RED", res["color"])
+        self.assertEqual(res["priority_code"], 1)
+
+    def test_adult_start_stable_yellow(self):
+        res = TriageEngine.start_triage(
+            can_walk=False, breathing=True, respiratory_rate=20,
+            radial_pulse_present=True, capillary_refill_seconds=1.5, follows_commands=True
+        )
+        self.assertIn("YELLOW", res["color"])
+        self.assertEqual(res["priority_code"], 2)
+
+    def test_jumpstart_pediatric(self):
+        # Ambulatory
+        res_walk = TriageEngine.pediatric_jumpstart(True, True, 25, True, "Alert")
+        self.assertIn("GREEN", res_walk["color"])
+
+        # Severe respiratory distress
+        res_fast = TriageEngine.pediatric_jumpstart(False, True, 52, True, "Alert")
+        self.assertIn("RED", res_fast["color"])
+
+        # Unresponsive
+        res_unresp = TriageEngine.pediatric_jumpstart(False, True, 28, True, "Unresponsive")
+        self.assertIn("RED", res_unresp["color"])
+
+        # Stable
+        res_stable = TriageEngine.pediatric_jumpstart(False, True, 26, True, "Alert")
+        self.assertIn("YELLOW", res_stable["color"])
+
+    def test_evaluate_vitals(self):
+        # Stable
+        res_ok = TriageEngine.evaluate_vitals(72, 120, 80, 16, 98.0, 36.8)
+        self.assertEqual(res_ok["acuity_tier"], "STABLE")
+
+        # Critical: severe shock
+        res_crit = TriageEngine.evaluate_vitals(140, 75, 45, 34, 86.0, 39.8)
+        self.assertEqual(res_crit["acuity_tier"], "CRITICAL")
+        self.assertTrue(res_crit["requires_immediate_doctor"])
+
+    def test_knowledge_base_schemas(self):
+        kb_dir = os.path.join(BASE_DIR, "knowledge_base")
+        
+        # Check medicines
+        with open(os.path.join(kb_dir, "who_essential_medicines.json")) as f:
+            meds = json.load(f)
+            self.assertIn("medicines", meds)
+            self.assertGreater(len(meds["medicines"]), 0)
+            first_m = meds["medicines"][0]
+            self.assertIn("generic_name", first_m)
+            self.assertIn("adult_standard_dose", first_m)
+
+        # Check first aid
+        with open(os.path.join(kb_dir, "first_aid_protocols.json")) as f:
+            fa = json.load(f)
+            self.assertIn("protocols", fa)
+            self.assertGreater(len(fa["protocols"]), 0)
+
+        # Check decision trees
+        with open(os.path.join(kb_dir, "symptom_decision_trees.json")) as f:
+            trees = json.load(f)
+            self.assertIn("decision_trees", trees)
+            self.assertGreater(len(trees["decision_trees"]), 0)
+
+if __name__ == "__main__":
+    unittest.main()

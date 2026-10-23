@@ -1,0 +1,138 @@
+{
+  "protocols": [
+    {
+      "id": "FA-01",
+      "condition": "Severe Bleeding (Hemorrhage)",
+      "category": "Trauma & Circulation",
+      "red_flags": [
+        "Spurting bright red blood (arterial)",
+        "Blood pooling rapidly (>500ml in 1-2 minutes)",
+        "Signs of hypovolemic shock: cold clammy skin, pale conjunctiva, confusion, weak rapid pulse"
+      ],
+      "actions": [
+        "Ensure scene safety; wear protective barrier gloves if available.",
+        "Apply direct firm pressure directly over the wound using sterile dressing or clean cloth.",
+        "Do NOT remove blood-soaked dressings; add more layers on top to avoid disrupting platelet plug.",
+        "If severe extremity bleeding persists and direct pressure fails: Apply a commercial tourniquet 5-7 cm proximal to the wound (never over a joint). Tighten until bleeding stops completely. Note exact time of tourniquet application.",
+        "Keep patient calm, lie them flat with legs slightly elevated if shock is present and no spinal injury is suspected.",
+        "Maintain body temperature with emergency blanket."
+      ],
+      "contraindications": [
+        "Never apply a tourniquet directly over a joint (elbow, knee).",
+        "Never loosen or remove a tourniquet once applied except under qualified surgical direction."
+      ]
+    },
+    {
+      "id": "FA-02",
+      "condition": "Adult Airway Obstruction (Choking)",
+      "category": "Airway & Breathing",
+      "red_flags": [
+        "Inability to speak, cry, or cough effectively",
+        "Silent cough, high-pitched stridor on inhalation",
+        "Cyanosis (bluish tint around lips, face, fingernails)",
+        "Universal choking sign (hands clutching throat)"
+      ],
+      "actions": [
+        "Assess severity: If patient can cough forcefully or speak, encourage them to continue coughing. Do NOT interfere.",
+        "If severe obstruction (conscious adult): Stand behind victim, place arms under armpits around abdomen.",
+        "Make a fist with one hand, place thumb side against victim's abdomen slightly above navel and well below xiphoid process.",
+        "Grasp fist with other hand and deliver quick, inward and upward abdominal thrusts (Heimlich maneuver).",
+        "Repeat thrusts until foreign object is expelled or patient becomes unconscious.",
+        "If patient loses consciousness: Carefully lower to floor, call for emergency resuscitation, begin CPR starting with 30 chest compressions, inspecting mouth before rescue breaths."
+      ],
+      "contraindications": [
+        "Do NOT perform blind finger sweeps in the oral cavity (may push object deeper into larynx).",
+        "Do NOT perform abdominal thrusts on infants under 1 year (use alternating 5 back blows and 5 chest thrusts instead)."
+      ]
+    },
+    {
+      "id": "FA-03",
+      "condition": "Thermal Burns (First & Second Degree)",
+      "category": "Environmental & Thermal",
+      "red_flags": [
+        "Burns involving face, airway, hands, feet, groin, or major joints",
+        "Circumferential burns around an extremity or chest",
+        "Blistering over >10% of total body surface area (TBSA)",
+        "Charred, white, or leathery skin (Third Degree)"
+      ],
+      "actions": [
+        "Immediately stop the burning process: remove source of heat, extinguish flames, remove smoldering fabric not adhered to skin.",
+        "Cool burn immediately under clean, cool running water (15-20°C) for at least 20 minutes. Do NOT use ice or ice water.",
+        "Gently remove jewelry, rings, belts, and tight clothing before edema sets in.",
+        "Cover burn with clean, non-adherent sterile dressing, clean cling film (applied loosely), or sterile plastic wrap.",
+        "Keep patient warm to prevent secondary hypothermia from prolonged water application.",
+        "Provide oral rehydration solution (ORS) if patient is conscious and transport will take >2 hours."
+      ],
+      "contraindications": [
+        "Do NOT apply ice, ice water, butter, toothpaste, oil, or traditional ointments (they trap heat and worsen tissue necrosis).",
+        "Do NOT deliberately pop or debride intact blisters (intact blister roof is a natural sterile barrier)."
+      ]
+    },
+    {
+      "id": "FA-04",
+      "condition": "Suspected Bone Fracture / Musculoskeletal Trauma",
+      "category": "Orthopedics & Immobilization",
+      "red_flags": [
+        "Open fracture (bone protruding through skin)",
+        "Loss of distal pulse, sensation, or capillary refill in extremity",
+        "Severe angular deformity",
+        "Suspected cervical spine, pelvic, or femur fracture"
+      ],
+      "actions": [
+        "Immobilize the injured extremity in the position found unless distal circulation is completely absent.",
+        "Splint must immobilize the joint ABOVE and the joint BELOW the fracture site.",
+        "Check and document neurovascular status (pulse, sensation, motor function, cap refill) distal to injury BEFORE and AFTER splinting.",
+        "If open fracture: cover protruding bone and wound with clean sterile moist dressing; do NOT push bone back in.",
+        "Apply cold pack wrapped in cloth to reduce swelling (20 min on, 20 min off)."
+      ],
+      "contraindications": [
+        "Do NOT attempt to forcibly straighten or realign a deformed joint or open fracture in the field.",
+        "Do NOT apply cold pack directly onto bare skin."
+      ]
+    },
+    {
+      "id": "FA-05",
+      "condition": "Anaphylaxis (Severe Allergic Reaction)",
+      "category": "Immunology & Acute Systemic",
+      "red_flags": [
+        "Rapid onset (minutes) after exposure to allergen (bee sting, food, drug)",
+        "Airway compromise: stridor, swollen tongue/uvula, tight throat, hoarseness",
+        "Respiratory distress: wheezing, tachypnea, severe bronchospasm",
+        "Circulatory collapse: sudden dizziness, syncope, profound hypotension (systolic <90)"
+      ],
+      "actions": [
+        "First-line treatment: Administer Epinephrine (Adrenaline) 1:1,000 intramuscularly (IM) into mid-anterolateral thigh immediately (Adult: 0.3-0.5 mg; Child: 0.01 mg/kg up to 0.3 mg).",
+        "Position patient recumbent (flat on back) with legs elevated. If breathing is difficult, sitting up is permissible, but avoid sudden standing (can trigger empty ventricle syndrome).",
+        "Administer high-flow supplemental oxygen if available.",
+        "Repeat Epinephrine injection every 5-15 minutes if symptoms persist or deteriorate.",
+        "Urgent transfer to advanced critical care facility."
+      ],
+      "contraindications": [
+        "Do NOT delay Epinephrine to give antihistamines or corticosteroids (antihistamines do NOT reverse airway obstruction or cardiovascular shock).",
+        "Do NOT allow patient to suddenly stand up or walk."
+      ]
+    },
+    {
+      "id": "FA-06",
+      "condition": "Accidental Hypothermia",
+      "category": "Environmental & Thermal",
+      "red_flags": [
+        "Core temperature < 35°C (95°F)",
+        "Loss of shivering reflex with continued mental apathy or confusion (Moderate/Severe)",
+        "Cardiac dysrhythmias (bradycardia, Osborn J-waves, ventricular fibrillation risk)"
+      ],
+      "actions": [
+        "Handle patient very gently (rough handling can trigger fatal ventricular fibrillation in irritable hypothermic myocardium).",
+        "Remove wet clothing immediately and wrap in dry layers and windproof/vapor-barrier blanket.",
+        "Passive external rewarming: dry blankets, warm room, head covered.",
+        "Active external rewarming: warm packs to axillae, groin, and trunk (never directly to extremities to avoid core-temp afterdrop).",
+        "If conscious and alert: give warm sweetened non-alcoholic drinks.",
+        "Check vitals for at least 60 seconds before concluding patient is pulseless."
+      ],
+      "contraindications": [
+        "Do NOT vigorously rub or massage frozen or cold extremities.",
+        "Do NOT give alcohol or caffeinated beverages (causes peripheral vasodilation and worsening core heat loss)."
+      ]
+    }
+  ]
+}

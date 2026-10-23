@@ -1,0 +1,87 @@
+{
+  "decision_trees": [
+    {
+      "syndrome": "Acute Chest Pain",
+      "icd_ref": "R07.9",
+      "initial_question": "Does the patient exhibit sudden crushing retrosternal pressure, pain radiating to left arm/jaw, diaphoresis, dyspnea, or syncope?",
+      "branches": {
+        "yes": {
+          "acuity": "RED (EMERGENCY / ACUTE CORONARY SYNDROME)",
+          "immediate_actions": [
+            "Initiate immediate emergency medical services (EMS) dispatch / rapid hospital transfer.",
+            "Rest patient in semi-Fowler's position; avoid physical exertion.",
+            "If alert, non-allergic, and no active gastrointestinal bleeding: Administer chewable Aspirin 160-325 mg.",
+            "Monitor SpO2; administer supplemental oxygen only if SpO2 < 90%.",
+            "Prepare automated external defibrillator (AED) and resuscitation equipment."
+          ]
+        },
+        "no": {
+          "next_question": "Is the pain pleuritic (sharply worse on inspiration/coughing) or associated with sudden unilateral leg swelling?",
+          "branches": {
+            "yes": {
+              "acuity": "RED (SUSPECTED PULMONARY EMBOLISM / TENSION PNEUMOTHORAX)",
+              "immediate_actions": [
+                "Immediate emergency department referral.",
+                "Check for tracheal deviation, unilateral breath sounds, and deep vein thrombosis signs.",
+                "Keep patient upright and administer high-flow oxygen if hypoxemic."
+              ]
+            },
+            "no": {
+              "next_question": "Is the pain strictly reproducible with localized chest wall palpation (musculoskeletal)?",
+              "branches": {
+                "yes": {
+                  "acuity": "GREEN (COSTOCHONDRITIS / MUSCULOSKELETAL)",
+                  "immediate_actions": [
+                    "Reassure patient; recommend non-opioid analgesics (e.g. Paracetamol or Ibuprofen if no contraindications).",
+                    "Advise return if pain becomes oppressive or unprovoked."
+                  ]
+                },
+                "no": {
+                  "acuity": "YELLOW (UNCERTAIN ETIOLOGY / GASTROESOPHAGEAL VS ISCHEMIC)",
+                  "immediate_actions": [
+                    "Perform 12-lead ECG and cardiac biomarkers if facility available; otherwise urgent clinical evaluation."
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "syndrome": "Acute Dehydration & Diarrhea",
+      "icd_ref": "A09",
+      "initial_question": "Does patient present with lethargy/unconsciousness, sunken eyes, inability to drink, or skin pinch going back very slowly (>2 seconds)?",
+      "branches": {
+        "yes": {
+          "acuity": "RED (SEVERE DEHYDRATION - PLAN C WHO)",
+          "immediate_actions": [
+            "Start IV fluid resuscitation immediately: Ringer's Lactate or Normal Saline 0.9% (100 mL/kg divided per WHO Plan C schedule).",
+            "If IV line cannot be placed, insert nasogastric tube for ORS (20 mL/kg/h) while referring to hospital.",
+            "Monitor pulse, capillary refill, and urine output."
+          ]
+        },
+        "no": {
+          "next_question": "Is patient restless/irritable, drinking eagerly/thirsty, with skin pinch going back slowly (<2 seconds)?",
+          "branches": {
+            "yes": {
+              "acuity": "YELLOW (SOME DEHYDRATION - PLAN B WHO)",
+              "immediate_actions": [
+                "Administer Oral Rehydration Salts (ORS) over 4 hours (Weight in kg x 75 mL).",
+                "Give Zinc supplementation for children under 5 (10-20 mg/day for 10-14 days).",
+                "Reassess hydration status every 2 hours."
+              ]
+            },
+            "no": {
+              "acuity": "GREEN (NO DEHYDRATION - PLAN A WHO)",
+              "immediate_actions": [
+                "Prevent dehydration: Give extra home fluids and ORS after each loose stool.",
+                "Continue frequent age-appropriate feeding; counsel caregiver on danger signs (frequent vomiting, blood in stool, high fever)."
+              ]
+            }
+          }
+        }
+      }
+    }
+  ]
+}

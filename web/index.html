@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>open-clinic-triage :: Offline Field & Community Health System</title>
+  <style>
+    :root {
+      --bg: #0F172A;
+      --card-bg: #1E293B;
+      --card-border: #334155;
+      --text: #F8FAFC;
+      --text-dim: #94A3B8;
+      --red: #EF4444;
+      --yellow: #F59E0B;
+      --green: #10B981;
+      --black: #64748B;
+      --blue: #3B82F6;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: var(--bg); color: var(--text); padding: 20px; line-height: 1.5; }
+    header { max-width: 1100px; margin: 0 auto 24px; padding-bottom: 16px; border-bottom: 1px solid var(--card-border); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+    .brand h1 { font-size: 1.6rem; font-weight: 800; color: var(--text); letter-spacing: -0.5px; }
+    .brand p { font-size: 0.85rem; color: var(--text-dim); }
+    .offline-badge { background: rgba(16, 185, 129, 0.15); color: var(--green); border: 1px solid rgba(16, 185, 129, 0.3); padding: 4px 10px; border-radius: 999px; font-size: 0.75rem; font-weight: 600; }
+    .container { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1fr; gap: 24px; }
+    .disclaimer-banner { background: rgba(245, 158, 11, 0.1); border: 1px solid rgba(245, 158, 11, 0.3); border-radius: 8px; padding: 12px 16px; font-size: 0.8rem; color: #FCD34D; }
+    
+    .nav-tabs { display: flex; gap: 8px; border-bottom: 1px solid var(--card-border); padding-bottom: 8px; }
+    .tab-btn { background: transparent; border: none; color: var(--text-dim); padding: 8px 16px; font-size: 0.9rem; font-weight: 600; cursor: pointer; border-radius: 6px; }
+    .tab-btn.active { background: var(--blue); color: #fff; }
+
+    .panel { display: none; background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 12px; padding: 20px; }
+    .panel.active { display: block; }
+
+    /* Triage Simulator */
+    .flow-step { background: rgba(15, 23, 42, 0.6); border: 1px solid var(--card-border); border-radius: 8px; padding: 16px; margin-bottom: 16px; }
+    .flow-step h3 { font-size: 1rem; margin-bottom: 8px; color: var(--text); }
+    .btn-group { display: flex; gap: 10px; margin-top: 8px; flex-wrap: wrap; }
+    .choice-btn { background: #334155; border: none; color: #fff; padding: 8px 18px; border-radius: 6px; font-size: 0.85rem; cursor: pointer; font-weight: 600; }
+    .choice-btn:hover { background: #475569; }
+    .choice-btn.selected { background: var(--blue); }
+
+    .result-card { border-radius: 8px; padding: 20px; margin-top: 20px; display: none; }
+    .result-card.red { background: rgba(239, 68, 68, 0.15); border: 1px solid var(--red); color: #FCA5A5; }
+    .result-card.yellow { background: rgba(245, 158, 11, 0.15); border: 1px solid var(--yellow); color: #FDE68A; }
+    .result-card.green { background: rgba(16, 185, 129, 0.15); border: 1px solid var(--green); color: #6EE7B7; }
+    .result-card.black { background: rgba(100, 116, 139, 0.2); border: 1px solid var(--black); color: #CBD5E1; }
+
+    .res-badge { display: inline-block; padding: 4px 10px; border-radius: 4px; font-weight: 800; font-size: 0.9rem; margin-bottom: 8px; }
+    .red .res-badge { background: var(--red); color: #fff; }
+    .yellow .res-badge { background: var(--yellow); color: #000; }
+    .green .res-badge { background: var(--green); color: #fff; }
+    .black .res-badge { background: var(--black); color: #fff; }
+
+    /* Search & KB */
+    .search-input { width: 100%; background: #0F172A; border: 1px solid var(--card-border); color: #fff; padding: 10px 14px; border-radius: 8px; font-size: 0.9rem; margin-bottom: 16px; outline: none; }
+    .search-input:focus { border-color: var(--blue); }
+
+    .kb-item { background: rgba(15, 23, 42, 0.5); border: 1px solid var(--card-border); border-radius: 8px; padding: 14px; margin-bottom: 12px; }
+    .kb-item h4 { font-size: 1.05rem; color: #60A5FA; margin-bottom: 4px; }
+    .kb-item p { font-size: 0.85rem; color: var(--text-dim); margin-bottom: 4px; }
+    .kb-item strong { color: var(--text); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <h1>OPEN-CLINIC-TRIAGE 🏥</h1>
+      <p>Offline Community Health & Field Disaster Triage Engine (WHO / START Standard)</p>
+    </div>
+    <div class="offline-badge">● 100% OFFLINE (ZERO NETWORK)</div>
+  </header>
+
+  <div class="container">
+    <div class="disclaimer-banner">
+      ⚠️ <strong>Notice:</strong> This offline tool implements deterministic algorithms based on the international START (Simple Triage and Rapid Treatment) disaster protocol and the WHO Model List of Essential Medicines. It is intended for emergency prioritization, humanitarian field logistics, and training, not as a replacement for clinical physician judgment.
+    </div>
+
+    <div class="nav-tabs">
+      <button class="tab-btn active" onclick="switchTab('triage')">Emergency Triage (START)</button>
+      <button class="tab-btn" onclick="switchTab('drugs')">WHO Essential Medicines</button>
+      <button class="tab-btn" onclick="switchTab('firstaid')">First Aid Protocols</button>
+    </div>
+
+    <!-- TAB 1: TRIAGE SIMULATOR -->
+    <div id="panel-triage" class="panel active">
+      <h2 style="font-size: 1.2rem; margin-bottom: 16px;">Adult START Disaster Triage Protocol</h2>
+      
+      <div class="flow-step">
+        <h3>1. Can the victim walk (Ambulatory)?</h3>
+        <div class="btn-group">
+          <button class="choice-btn" onclick="setAnswer('walk', true)">Yes (Can Walk)</button>
+          <button class="choice-btn" onclick="setAnswer('walk', false)">No (Cannot Walk)</button>
+        </div>
+      </div>
+
+      <div class="flow-step" id="step-breath" style="display:none;">
+        <h3>2. Is spontaneous respiration present?</h3>
+        <div class="btn-group">
+          <button class="choice-btn" onclick="setAnswer('breath', true)">Yes (Breathing)</button>
+          <button class="choice-btn" onclick="setAnswer('breath', false)">No (Apneic)</button>
+        </div>
+      </div>
+
+      <div class="flow-step" id="step-reposition" style="display:none;">
+        <h3>2b. Reposition Airway (Head-Tilt Chin-Lift): Breathing now?</h3>
+        <div class="btn-group">
+          <button class="choice-btn" onclick="setAnswer('reposition', true)">Yes (Began Breathing)</button>
+          <button class="choice-btn" onclick="setAnswer('reposition', false)">No (Still Apneic)</button>
+        </div>
+      </div>
+
+      <div class="flow-step" id="step-rr" style="display:none;">
+        <h3>3. Respiratory Rate:</h3>
+        <div class="btn-group">
+          <button class="choice-btn" onclick="setAnswer('rr', 'normal')">Normal (10 - 30 bpm)</button>
+          <button class="choice-btn" onclick="setAnswer('rr', 'abnormal')">Abnormal (&gt;30 or &lt;10 bpm)</button>
+        </div>
+      </div>
+
+      <div class="flow-step" id="step-perfusion" style="display:none;">
+        <h3>4. Perfusion Check (Radial Pulse & Capillary Refill):</h3>
+        <div class="btn-group">
+          <button class="choice-btn" onclick="setAnswer('perfusion', 'normal')">Radial Pulse Present / Cap Refill &le; 2s</button>
+          <button class="choice-btn" onclick="setAnswer('perfusion', 'abnormal')">No Radial Pulse / Cap Refill &gt; 2s</button>
+        </div>
+      </div>
+
+      <div class="flow-step" id="step-mental" style="display:none;">
+        <h3>5. Mental Status (Follows simple commands):</h3>
+        <div class="btn-group">
+          <button class="choice-btn" onclick="setAnswer('mental', true)">Yes (Follows Commands)</button>
+          <button class="choice-btn" onclick="setAnswer('mental', false)">No (Confused / Unresponsive)</button>
+        </div>
+      </div>
+
+      <div id="triage-result" class="result-card"></div>
+      <div style="margin-top: 14px;">
+        <button class="choice-btn" style="background: #475569;" onclick="resetTriage()">🔄 Reset Triage Session</button>
+      </div>
+    </div>
+
+    <!-- TAB 2: WHO DRUGS -->
+    <div id="panel-drugs" class="panel">
+      <h2 style="font-size: 1.2rem; margin-bottom: 12px;">WHO Essential Medicines Reference (Offline DB)</h2>
+      <input type="text" id="drug-search" class="search-input" placeholder="Search generic name, class, or indication (e.g. Paracetamol, Salbutamol, Asthma)..." oninput="renderDrugs()">
+      <div id="drug-list"></div>
+    </div>
+
+    <!-- TAB 3: FIRST AID -->
+    <div id="panel-firstaid" class="panel">
+      <h2 style="font-size: 1.2rem; margin-bottom: 12px;">Evidence-Based Field First-Aid Protocols</h2>
+      <input type="text" id="fa-search" class="search-input" placeholder="Search emergency protocol (e.g. Bleeding, Burns, Choking, Fracture)..." oninput="renderFirstAid()">
+      <div id="fa-list"></div>
+    </div>
+  </div>
+
+  <script>
+    // Embedded Offline Data
+    const DRUGS = [
+      {
+        name: "Paracetamol (Acetaminophen)",
+        cls: "Analgesic & Antipyretic",
+        dose: "Adult: 500-1000 mg q4-6h (Max 4,000 mg/24h). Child: 10-15 mg/kg q4-6h.",
+        ind: "Mild to moderate pain, headache, acute fever.",
+        contra: "Severe active hepatic failure. Overdose risk treated with N-acetylcysteine."
+      },
+      {
+        name: "Ibuprofen",
+        cls: "NSAID Analgesic",
+        dose: "Adult: 200-400 mg q6-8h with food. Child: 5-10 mg/kg q6-8h.",
+        ind: "Inflammatory pain, musculoskeletal trauma, fever, dysmenorrhea.",
+        contra: "Active peptic ulcer, GI bleed, severe renal failure (eGFR <30), 3rd trimester pregnancy."
+      },
+      {
+        name: "Oral Rehydration Salts (ORS)",
+        cls: "Fluid & Electrolyte Replacement",
+        dose: "Adult: 200-400 mL after each loose stool. Child: 50-200 mL after each stool.",
+        ind: "Dehydration from acute diarrhea, cholera, heat exhaustion.",
+        contra: "Intractable vomiting, hemodynamic shock requiring IV, intestinal obstruction."
+      },
+      {
+        name: "Amoxicillin",
+        cls: "Beta-lactam Antibacterial",
+        dose: "Adult: 500 mg q8h or 875 mg q12h. Child: 40-90 mg/kg/day divided.",
+        ind: "Pneumonia, otitis media, acute bacterial sinusitis, UTI.",
+        contra: "Severe anaphylactic penicillin allergy."
+      },
+      {
+        name: "Epinephrine (Adrenaline) 1:1,000",
+        cls: "Anaphylaxis & Resuscitation",
+        dose: "Adult: 0.3 - 0.5 mg IM anterolateral mid-thigh. Child: 0.01 mg/kg IM (Max 0.3 mg).",
+        ind: "Acute anaphylaxis, severe laryngeal edema, cardiac arrest.",
+        contra: "No absolute contraindications in life-threatening anaphylaxis."
+      },
+      {
+        name: "Salbutamol (Albuterol)",
+        cls: "Beta-2 Agonist Bronchodilator",
+        dose: "Inhaler: 2-4 puffs q20m via spacer; Nebulizer: 2.5-5 mg.",
+        ind: "Acute asthma attack, bronchospasm in COPD.",
+        contra: "Hypersensitivity to salbutamol."
+      },
+      {
+        name: "Sodium Chloride 0.9% (Normal Saline)",
+        cls: "Parenteral Volume Replacement",
+        dose: "Adult: 500-1000 mL bolus evaluated clinically. Child: 10-20 mL/kg bolus.",
+        ind: "Hypovolemic shock, dehydration, wound irrigation.",
+        contra: "Fluid overload, congestive heart failure."
+      }
+    ];
+
+    const PROTOCOLS = [
+      {
+        id: "FA-01",
+        name: "Severe Bleeding (Hemorrhage)",
+        red_flags: "Pumping/spurting bright blood, pools >500ml quickly, cold clammy pale skin, confusion.",
+        actions: "1. Apply firm direct pressure with sterile dressing.\n2. Do NOT remove soaked gauze; add more on top.\n3. If extremity bleeding continues: Apply tourniquet 5-7cm above wound (never on joint) until bleeding stops. Record time.\n4. Keep patient warm and elevate legs if shock present."
+      },
+      {
+        id: "FA-02",
+        name: "Airway Obstruction (Choking)",
+        red_flags: "Silent cough, clutching throat, cyanosis, unable to speak or cry.",
+        actions: "1. Encourage coughing if forceful.\n2. If severe: Stand behind victim, wrap arms around waist.\n3. Make fist above navel, perform rapid inward/upward abdominal thrusts (Heimlich).\n4. If unconscious: Lower to floor, start CPR chest compressions."
+      },
+      {
+        id: "FA-03",
+        name: "Thermal Burns",
+        red_flags: "Face/airway involvement, circumferential burns, >10% surface area blistering.",
+        actions: "1. Remove heat source.\n2. Cool immediately with clean running water (15-20°C) for 20 minutes (NO ice).\n3. Remove rings/belts before swelling starts.\n4. Cover with clean non-stick sterile wrap.\n5. Keep body warm."
+      }
+    ];
+
+    function switchTab(tab) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+      event.target.classList.add('active');
+      document.getElementById('panel-' + tab).classList.add('active');
+    }
+
+    let answers = {};
+    function setAnswer(key, val) {
+      answers[key] = val;
+      evaluateTriage();
+    }
+
+    function evaluateTriage() {
+      const resCard = document.getElementById('triage-result');
+      
+      if (answers['walk'] === true) {
+        showResult('green', 'GREEN (MINOR / MINIMAL)', 'Priority 3: Ambulatory victim. Direct to minor care shelter; reassess periodically.');
+        return;
+      }
+      
+      document.getElementById('step-breath').style.display = 'block';
+
+      if (answers['breath'] === false) {
+        document.getElementById('step-reposition').style.display = 'block';
+        if (answers['reposition'] === true) {
+          showResult('red', 'RED (IMMEDIATE)', 'Priority 1: Spontaneous breathing resumed after airway repositioning. High risk of secondary obstruction.');
+        } else if (answers['reposition'] === false) {
+          showResult('black', 'BLACK (EXPECTANT / DECEASED)', 'Priority 4: No respiration after airway maneuver in mass casualty protocol.');
+        }
+        return;
+      }
+
+      if (answers['breath'] === true) {
+        document.getElementById('step-rr').style.display = 'block';
+      }
+
+      if (answers['rr'] === 'abnormal') {
+        showResult('red', 'RED (IMMEDIATE)', 'Priority 1: Abnormal respiration rate (>30 or <10 bpm). Critical respiratory distress.');
+        return;
+      }
+
+      if (answers['rr'] === 'normal') {
+        document.getElementById('step-perfusion').style.display = 'block';
+      }
+
+      if (answers['perfusion'] === 'abnormal') {
+        showResult('red', 'RED (IMMEDIATE)', 'Priority 1: Compromised perfusion (no radial pulse or cap refill >2s). Hypovolemic shock risk.');
+        return;
+      }
+
+      if (answers['perfusion'] === 'normal') {
+        document.getElementById('step-mental').style.display = 'block';
+      }
+
+      if (answers['mental'] === false) {
+        showResult('red', 'RED (IMMEDIATE)', 'Priority 1: Altered mental status / unable to follow simple commands.');
+      } else if (answers['mental'] === true) {
+        showResult('yellow', 'YELLOW (DELAYED / URGENT)', 'Priority 2: Stable vitals, can follow commands, but non-ambulatory. Significant injury requiring delayed transport.');
+      }
+    }
+
+    function showResult(cls, title, text) {
+      const c = document.getElementById('triage-result');
+      c.className = 'result-card ' + cls;
+      c.style.display = 'block';
+      c.innerHTML = `<span class="res-badge">${title}</span><p><strong>Action Directive:</strong> ${text}</p>`;
+    }
+
+    function resetTriage() {
+      answers = {};
+      document.querySelectorAll('.flow-step').forEach((el, idx) => {
+        if (idx > 0) el.style.display = 'none';
+      });
+      document.getElementById('triage-result').style.display = 'none';
+    }
+
+    function renderDrugs() {
+      const q = document.getElementById('drug-search').value.toLowerCase();
+      const list = document.getElementById('drug-list');
+      const filtered = DRUGS.filter(d => d.name.toLowerCase().includes(q) || d.cls.toLowerCase().includes(q) || d.ind.toLowerCase().includes(q));
+      list.innerHTML = filtered.map(d => `
+        <div class="kb-item">
+          <h4>${d.name}</h4>
+          <p><strong>Class:</strong> ${d.cls}</p>
+          <p><strong>Indications:</strong> ${d.ind}</p>
+          <p><strong>Standard Dosage:</strong> ${d.dose}</p>
+          <p><strong>Contraindications:</strong> <span style="color:#FCA5A5;">${d.contra}</span></p>
+        </div>
+      `).join('');
+    }
+
+    function renderFirstAid() {
+      const q = document.getElementById('fa-search').value.toLowerCase();
+      const list = document.getElementById('fa-list');
+      const filtered = PROTOCOLS.filter(p => p.name.toLowerCase().includes(q) || p.red_flags.toLowerCase().includes(q));
+      list.innerHTML = filtered.map(p => `
+        <div class="kb-item">
+          <h4>[${p.id}] ${p.name}</h4>
+          <p><strong style="color:#F87171;">Red Flags:</strong> ${p.red_flags}</p>
+          <p><strong>Immediate Actions:</strong><br>${p.actions.replace(/\n/g, '<br>')}</p>
+        </div>
+      `).join('');
+    }
+
+    // Initial render
+    renderDrugs();
+    renderFirstAid();
+  </script>
+</body>
+</html>

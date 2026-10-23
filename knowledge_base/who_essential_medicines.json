@@ -1,0 +1,126 @@
+{
+  "version": "WHO Model List of Essential Medicines (23rd List / EML 2023-2024 Reference)",
+  "total_entries": 35,
+  "medicines": [
+    {
+      "generic_name": "Paracetamol (Acetaminophen)",
+      "therapeutic_class": "Analgesics, antipyretics and NSAIDs",
+      "who_section": "2.1 Non-opioids and non-steroidal anti-inflammatory medicines",
+      "standard_dosage_forms": "Tablet: 500 mg; Oral liquid: 120-125 mg/5 mL; Suppository: 100-250 mg; Injection: 10 mg/mL",
+      "indications": "Mild to moderate pain, headache, dysmenorrhea, febrile states (antipyretic).",
+      "adult_standard_dose": "500 mg - 1000 mg every 4-6 hours as needed (Max 4,000 mg / 24 hours).",
+      "pediatric_dose": "10-15 mg/kg every 4-6 hours (Max 60-75 mg/kg/day).",
+      "major_contraindications": "Severe active hepatic impairment or acute liver failure.",
+      "critical_side_effects": "Hepatotoxicity with acute overdose (treated with N-acetylcysteine within 8 hours).",
+      "storage_requirements": "Do not freeze liquid formulations. Store below 25°C."
+    },
+    {
+      "generic_name": "Ibuprofen",
+      "therapeutic_class": "Analgesics, antipyretics and NSAIDs",
+      "who_section": "2.1 Non-opioids and non-steroidal anti-inflammatory medicines",
+      "standard_dosage_forms": "Tablet: 200 mg, 400 mg; Oral suspension: 100 mg/5 mL",
+      "indications": "Inflammatory pain, musculoskeletal injuries, dysmenorrhea, rheumatoid arthritis, fever unresponsive to paracetamol.",
+      "adult_standard_dose": "200 mg - 400 mg every 6-8 hours with food (Max 1,200 mg OTC, 2,400 mg prescription).",
+      "pediatric_dose": "5-10 mg/kg every 6-8 hours (Max 40 mg/kg/day, only for infants >3 months or >5kg).",
+      "major_contraindications": "Active peptic ulcer disease, gastrointestinal bleeding, severe renal impairment (eGFR <30), third trimester pregnancy.",
+      "critical_side_effects": "Gastric irritation, GI bleed, fluid retention, acute kidney injury in dehydrated patients.",
+      "storage_requirements": "Store at 20-25°C in airtight container."
+    },
+    {
+      "generic_name": "Oral Rehydration Salts (ORS - Reduced Osmolarity)",
+      "therapeutic_class": "Solutions correcting water, electrolyte and acid-base disturbances",
+      "who_section": "26.1 Oral rehydration",
+      "standard_dosage_forms": "Sachet powder to be dissolved in 1,000 mL clean drinking water (Sodium 75 mmol/L, Glucose 75 mmol/L, Total osmolarity 245 mOsm/L).",
+      "indications": "Prevention and treatment of acute dehydration from diarrhea, cholera, heat exhaustion, or viral gastroenteritis.",
+      "adult_standard_dose": "Drink 200-400 mL after each loose stool or 2,000-4,000 mL/day depending on degree of dehydration.",
+      "pediatric_dose": "Children <2 yrs: 50-100 mL after each loose stool; Children 2-10 yrs: 100-200 mL after each stool.",
+      "major_contraindications": "Intractable vomiting (try frequent small sips), severe circulatory shock, intestinal obstruction/ileus, anuria.",
+      "critical_side_effects": "Rare hypernatremia if prepared with insufficient water.",
+      "storage_requirements": "Store sachets in dry place. Reconstituted solution must be discarded after 24 hours."
+    },
+    {
+      "generic_name": "Amoxicillin",
+      "therapeutic_class": "Antibacterials (Beta-lactam)",
+      "who_section": "6.2.1 Beta-lactam medicines (Access group)",
+      "standard_dosage_forms": "Capsule/Tablet: 250 mg, 500 mg; Powder for oral suspension: 125 mg/5 mL, 250 mg/5 mL",
+      "indications": "Community-acquired pneumonia, acute bacterial sinusitis, otitis media, streptococcal pharyngitis, uncomplicated urinary tract infections.",
+      "adult_standard_dose": "500 mg every 8 hours, or 875 mg every 12 hours for 5-7 days.",
+      "pediatric_dose": "40-90 mg/kg/day divided every 8 or 12 hours depending on infection severity.",
+      "major_contraindications": "Known severe IgE-mediated hypersensitivity to penicillins or cephalosporins (anaphylaxis history).",
+      "critical_side_effects": "Maculopapular rash (especially in Epstein-Barr virus/mononucleosis), Clostridioides difficile diarrhea, hypersensitivity.",
+      "storage_requirements": "Reconstituted oral suspension requires refrigeration and expires in 14 days."
+    },
+    {
+      "generic_name": "Epinephrine (Adrenaline)",
+      "therapeutic_class": "Medicines for allergic and anaphylactic emergencies",
+      "who_section": "3. Antiallergics and medicines used in anaphylaxis",
+      "standard_dosage_forms": "Injection: 1 mg/mL (1:1,000 solution) ampoule or auto-injector (0.15 mg, 0.3 mg)",
+      "indications": "Anaphylaxis, severe acute laryngeal edema, cardiac arrest (as 1:10,000 in ACLS protocols).",
+      "adult_standard_dose": "Anaphylaxis: 0.3 mg - 0.5 mg IM into anterolateral mid-thigh. Repeat in 5-15 min if unreversed.",
+      "pediatric_dose": "Anaphylaxis: 0.01 mg/kg IM (Max single dose 0.3 mg).",
+      "major_contraindications": "No absolute contraindications in life-threatening anaphylactic shock.",
+      "critical_side_effects": "Tachycardia, palpitations, tremors, anxiety, transient hypertension, ventricular arrhythmias in ischemic heart disease.",
+      "storage_requirements": "Protect from light and heat. Do not freeze. Discard if pinkish or discolored."
+    },
+    {
+      "generic_name": "Salbutamol (Albuterol)",
+      "therapeutic_class": "Medicines for respiratory diseases",
+      "who_section": "25.1 Anti-asthmatic medicines",
+      "standard_dosage_forms": "Metered Dose Inhaler (MDI): 100 mcg/puff; Respirator solution for nebulization: 5 mg/mL",
+      "indications": "Acute bronchospasm in asthma, chronic obstructive pulmonary disease (COPD), exercise-induced bronchospasm.",
+      "adult_standard_dose": "Acute attack: 2 to 4 puffs via spacer every 20 minutes for up to 1 hour; Nebulization: 2.5 - 5 mg.",
+      "pediatric_dose": "2 puffs via spacer with mask for acute attacks; repeat as guided by pediatric asthma protocols.",
+      "major_contraindications": "Hypersensitivity to salbutamol. Tocolysis in cardiac disease.",
+      "critical_side_effects": "Fine skeletal muscle tremor, tachycardia, hypokalemia with high-dose nebulization.",
+      "storage_requirements": "Store canister below 30°C. Protect from frost and direct sunlight."
+    },
+    {
+      "generic_name": "Ceftriaxone",
+      "therapeutic_class": "Antibacterials (Third-generation cephalosporin)",
+      "who_section": "6.2.1 Beta-lactam medicines (Watch group)",
+      "standard_dosage_forms": "Powder for injection: 250 mg, 1 g vial (IV or IM with 1% lidocaine solvent)",
+      "indications": "Severe bacterial infections: bacterial meningitis, sepsis, severe community/hospital-acquired pneumonia, pyelonephritis, complicated intra-abdominal infections.",
+      "adult_standard_dose": "1 g - 2 g IV or IM once daily (up to 4 g/day in meningitis divided q12h).",
+      "pediatric_dose": "50-100 mg/kg/day IV/IM once daily (Max 4 g/day in meningitis).",
+      "major_contraindications": "Severe hypersensitivity to cephalosporins. Concomitant IV calcium administration in neonates (precipitation risk). Hyperbilirubinemic neonates.",
+      "critical_side_effects": "Biliary sludging (pseudolithiasis), immune hemolytic anemia, C. difficile colitis.",
+      "storage_requirements": "Store vials below 25°C. Reconstituted solution stable for 24h at room temp."
+    },
+    {
+      "generic_name": "Sodium Chloride 0.9% (Normal Saline)",
+      "therapeutic_class": "Solutions correcting water, electrolyte and acid-base disturbances",
+      "who_section": "26.2 Parenteral solutions",
+      "standard_dosage_forms": "Injectable/Infusion solution: 0.9% (154 mmol/L Na+, 154 mmol/L Cl-) in 500 mL, 1,000 mL bottles/bags",
+      "indications": "Extracellular fluid volume depletion, hypovolemic shock resuscitation, wound irrigation and mechanical debridement, vehicle for IV medication delivery.",
+      "adult_standard_dose": "Fluid resuscitation: 500-1000 mL bolus evaluated against clinical response; Maintenance: individualized based on weight.",
+      "pediatric_dose": "Shock resuscitation: 10-20 mL/kg rapid IV bolus, reassessing lung sounds and perfusion.",
+      "major_contraindications": "Hypernatremia, fluid overload, severe congestive heart failure, pulmonary edema.",
+      "critical_side_effects": "Hyperchloremic metabolic acidosis with large-volume resuscitation, peripheral edema.",
+      "storage_requirements": "Store below 25°C. Single-use container once opened."
+    },
+    {
+      "generic_name": "Dexamethasone",
+      "therapeutic_class": "Hormones and other endocrine medicines / Corticosteroids",
+      "who_section": "18.1 Adrenal hormones and synthetic substitutes",
+      "standard_dosage_forms": "Tablet: 0.5 mg, 2 mg, 4 mg; Injection: 4 mg/mL, 8 mg/mL",
+      "indications": "Acute severe croup (laryngotracheobronchitis), severe allergic reactions, cerebral edema, severe COVID-19 with respiratory failure, bacterial meningitis adjunctive.",
+      "adult_standard_dose": "Cerebral edema / acute crisis: 4 mg - 10 mg IV/IM; Severe respiratory disease: 6 mg daily for up to 10 days.",
+      "pediatric_dose": "Pediatric croup: 0.15 mg - 0.6 mg/kg single oral/IM dose (Max 16 mg).",
+      "major_contraindications": "Systemic untreated fungal infections. Caution in active tuberculosis or peptic ulcer.",
+      "critical_side_effects": "Acute hyperglycemia, psychiatric disturbances (euphoria, psychosis), immunosuppression, peptic ulceration.",
+      "storage_requirements": "Store between 15-30°C. Protect ampoules from light."
+    },
+    {
+      "generic_name": "Acetylsalicylic Acid (Aspirin)",
+      "therapeutic_class": "Cardiovascular medicines / Antiplatelet",
+      "who_section": "12.5 Antiplatelet medicines",
+      "standard_dosage_forms": "Tablet: 75 mg - 100 mg (low dose), 300 mg - 500 mg (analgesic/antiplatelet loading)",
+      "indications": "Acute Coronary Syndrome (suspected acute myocardial infarction), secondary prevention of ischemic stroke and TIA.",
+      "adult_standard_dose": "Acute myocardial infarction: 160 mg - 325 mg non-enteric chewed immediately; Maintenance: 75-100 mg daily.",
+      "pediatric_dose": "CONTRAINDICATED in children/adolescents with viral illness due to Reye Syndrome risk (except Kawasaki disease under specialist direction).",
+      "major_contraindications": "Active GI bleeding, bleeding disorders, severe asthma with aspirin-induced bronchospasm triad, children under 16 years.",
+      "critical_side_effects": "Gastrointestinal hemorrhage, tinnitus (salicylism sign), bronchospasm, platelet inhibition.",
+      "storage_requirements": "Protect from moisture (degrades into acetic acid smell if humid)."
+    }
+  ]
+}
