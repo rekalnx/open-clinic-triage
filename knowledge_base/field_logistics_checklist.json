@@ -1,0 +1,57 @@
+{
+  "kit_standard": "WHO Interagency Emergency Health Kit (IEHK) / Field Triage Response",
+  "modules": [
+    {
+      "module_name": "Basic Unit Triage & First Response (Per 1,000 Population / 3 Months)",
+      "categories": [
+        {
+          "name": "Diagnostic & Triage Equipment",
+          "items": [
+            {"item": "Adult Sphygmomanometer (Aneroid Blood Pressure Cuff)", "quantity": 3, "unit": "pieces"},
+            {"item": "Pediatric Sphygmomanometer Cuff", "quantity": 2, "unit": "pieces"},
+            {"item": "Dual-Head Medical Stethoscope", "quantity": 4, "unit": "pieces"},
+            {"item": "Fingertip Pulse Oximeter with plethysmograph", "quantity": 4, "unit": "pieces"},
+            {"item": "Infrared Non-Contact Digital Thermometer", "quantity": 3, "unit": "pieces"},
+            {"item": "Pupillary Penlight with spare batteries", "quantity": 5, "unit": "pieces"},
+            {"item": "Color-coded Disaster Triage Tags (Red/Yellow/Green/Black)", "quantity": 200, "unit": "tags"},
+            {"item": "Waterproof Triage Marker Pens", "quantity": 10, "unit": "pens"}
+          ]
+        },
+        {
+          "name": "Trauma & Hemorrhage Control",
+          "items": [
+            {"item": "Combat Application Tourniquet (CAT / Windlass Type)", "quantity": 10, "unit": "pieces"},
+            {"item": "Hemostatic Gauze Dressing (Kaolin/Chitosan impregnated)", "quantity": 20, "unit": "packs"},
+            {"item": "Elastic Bandage (Medicrepe 3 inch / 7.5 cm)", "quantity": 30, "unit": "rolls"},
+            {"item": "Elastic Bandage (Medicrepe 4 inch / 10 cm)", "quantity": 20, "unit": "rolls"},
+            {"item": "Sterile Hydrophilic Gauze Compress (10 x 10 cm, box of 100)", "quantity": 10, "unit": "boxes"},
+            {"item": "Triangular Arm Bandage (Cravat)", "quantity": 25, "unit": "pieces"},
+            {"item": "Malleable Aluminum Foam Splint (SAM Splint 36 inch)", "quantity": 6, "unit": "pieces"},
+            {"item": "Adhesive Fabric Plaster Tape (5 cm x 5 m)", "quantity": 10, "unit": "rolls"},
+            {"item": "Lister Trauma Bandage Shears (Heavy Duty)", "quantity": 4, "unit": "pairs"},
+            {"item": "Emergency Mylar Thermal Foil Blankets (130 x 210 cm)", "quantity": 50, "unit": "pieces"}
+          ]
+        },
+        {
+          "name": "Airway & Resuscitation",
+          "items": [
+            {"item": "Bag-Valve-Mask Resuscitator (Adult with Reservoir)", "quantity": 2, "unit": "sets"},
+            {"item": "Bag-Valve-Mask Resuscitator (Pediatric with Reservoir)", "quantity": 2, "unit": "sets"},
+            {"item": "Oropharyngeal Airway Set (Guedel sizes 0, 1, 2, 3, 4)", "quantity": 4, "unit": "sets"},
+            {"item": "Manual Foot/Hand Operated Mucus Suction Pump", "quantity": 2, "unit": "units"}
+          ]
+        },
+        {
+          "name": "Hygiene, PPE & Sanitation",
+          "items": [
+            {"item": "Nitrile Examination Gloves (Powder-free, size M & L)", "quantity": 500, "unit": "pairs"},
+            {"item": "Surgical Face Masks (Fluid resistant)", "quantity": 300, "unit": "pieces"},
+            {"item": "Alcohol-based Hand Rub / Antiseptic (500 mL pump)", "quantity": 8, "unit": "bottles"},
+            {"item": "Heavy Duty Biohazard Yellow Disposal Bags (50 L)", "quantity": 50, "unit": "bags"},
+            {"item": "Povidone Iodine 10% Antiseptic Solution (500 mL)", "quantity": 4, "unit": "bottles"}
+          ]
+        }
+      ]
+    }
+  ]
+}
