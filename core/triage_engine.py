@@ -32,7 +32,7 @@ class TriageEngine:
         breathing: bool,
         respiratory_rate: int,
         radial_pulse_present: bool,
-        capillary_refill_seconds: float,
+        capillary_refill_seconds: Optional[float],
         follows_commands: bool,
         airway_repositioned: bool = False
     ) -> Dict[str, Any]:
@@ -43,6 +43,8 @@ class TriageEngine:
         Set ``airway_repositioned`` once the airway has been opened by hand
         (head-tilt chin-lift). ``breathing`` is then the state after that:
         True means breathing resumed (RED), False means it did not (BLACK).
+
+        ``capillary_refill_seconds`` may be None when there is no radial pulse.
         """
         trace = []
 
@@ -103,8 +105,16 @@ class TriageEngine:
             }
 
         # Step 3: Perfusion check (Radial pulse / Capillary refill)
-        if not radial_pulse_present or capillary_refill_seconds > 2.0:
-            trace.append(f"Compromised perfusion: Radial pulse missing or Cap refill {capillary_refill_seconds}s (>2s).")
+        perfusion_problems = []
+        if not radial_pulse_present:
+            perfusion_problems.append("Radial pulse missing")
+        if capillary_refill_seconds is None:
+            if radial_pulse_present:
+                raise ValueError("capillary_refill_seconds is needed when the radial pulse is present")
+        elif capillary_refill_seconds > 2.0:
+            perfusion_problems.append(f"Cap refill {capillary_refill_seconds}s (>2s)")
+        if perfusion_problems:
+            trace.append("Compromised perfusion: " + ", ".join(perfusion_problems) + ".")
             return {
                 "color": TriageColor.RED.value,
                 "priority_code": 1,

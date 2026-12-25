@@ -82,8 +82,9 @@ def run_interactive_start():
 
     pulse = ask_yes_no("[4] Is the radial pulse present? (y/n): ")
 
-    cap_refill = 1.0
-    if not pulse:
+    # Without a pulse the result is already RED, so do not make them wait for a number.
+    cap_refill = None
+    if pulse:
         cap_refill = ask_number("    -> Capillary refill time in seconds: ", seconds, "a number, for example 1.5")
 
     if not pulse or cap_refill > 2.0:

@@ -57,6 +57,13 @@ class TestTriageEngine(unittest.TestCase):
         self.assertIn("RED", res["color"])
         self.assertEqual(res["priority_code"], 1)
 
+    def test_adult_start_unknown_refill_is_not_normal(self):
+        with self.assertRaises(ValueError):
+            TriageEngine.start_triage(
+                can_walk=False, breathing=True, respiratory_rate=20,
+                radial_pulse_present=True, capillary_refill_seconds=None, follows_commands=True
+            )
+
     def test_adult_start_altered_mental_red(self):
         res = TriageEngine.start_triage(
             can_walk=False, breathing=True, respiratory_rate=20,
@@ -159,8 +166,22 @@ class TestFieldCLI(unittest.TestCase):
         self.assertIn("RED (IMMEDIATE", out)
         self.assertIn("34 breaths/min", out)
 
+    def test_interactive_slow_capillary_refill_with_pulse_red(self):
+        out = self.run_cli("interactive", answers=["n", "y", "20", "y", "4"])
+        self.assertIn("RED (IMMEDIATE", out)
+        self.assertIn("Compromised perfusion: Cap refill 4.0s (>2s).", out)
+
+    def test_interactive_no_pulse_red_at_once(self):
+        out = self.run_cli("interactive", answers=["n", "y", "20", "n"])
+        self.assertIn("RED (IMMEDIATE", out)
+        self.assertIn("Compromised perfusion: Radial pulse missing.", out)
+
+    def test_interactive_stable_patient_yellow(self):
+        out = self.run_cli("interactive", answers=["n", "y", "20", "y", "1.5", "y"])
+        self.assertIn("YELLOW (DELAYED", out)
+
     def test_interactive_capillary_refill_rejects_nan(self):
-        out = self.run_cli("interactive", answers=["n", "y", "20", "n", "nan", "inf", "2,5"])
+        out = self.run_cli("interactive", answers=["n", "y", "20", "y", "nan", "inf", "2,5"])
         self.assertEqual(out.count("Please enter a number"), 2)
         self.assertIn("Cap refill 2.5s", out)
 
