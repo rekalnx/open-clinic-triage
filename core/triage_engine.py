@@ -30,21 +30,23 @@ class TriageEngine:
     def start_triage(
         can_walk: bool,
         breathing: bool,
-        respiratory_rate: int,
-        radial_pulse_present: bool,
+        respiratory_rate: Optional[int],
+        radial_pulse_present: Optional[bool],
         capillary_refill_seconds: Optional[float],
-        follows_commands: bool,
+        follows_commands: Optional[bool],
         airway_repositioned: bool = False
     ) -> Dict[str, Any]:
         """
         Executes adult START (Simple Triage and Rapid Treatment) algorithm.
         Standard protocol used by disaster responders worldwide.
 
-        Set ``airway_repositioned`` once the airway has been opened by hand
-        (head-tilt chin-lift). ``breathing`` is then the state after that:
-        True means breathing resumed (RED), False means it did not (BLACK).
+        Set ``airway_repositioned`` when the patient was not breathing and the
+        airway was opened by hand (head-tilt chin-lift). ``breathing`` is then
+        the state after that: True means breathing resumed (RED), False means
+        it did not (BLACK).
 
-        ``capillary_refill_seconds`` may be None when there is no radial pulse.
+        Pass None for a sign that was not checked. One RED sign is enough for
+        RED, but YELLOW needs every check: without it, ValueError is raised.
         """
         trace = []
 
@@ -93,8 +95,11 @@ class TriageEngine:
                 "trace": trace
             }
 
-        trace.append(f"Patient is breathing at {respiratory_rate} breaths/min.")
-        if respiratory_rate > 30 or respiratory_rate < 10:
+        if respiratory_rate is None:
+            trace.append("Patient is breathing; respiratory rate not checked.")
+        else:
+            trace.append(f"Patient is breathing at {respiratory_rate} breaths/min.")
+        if respiratory_rate is not None and (respiratory_rate > 30 or respiratory_rate < 10):
             trace.append(f"Abnormal respiration rate: {respiratory_rate} bpm (outside 10-30 range).")
             return {
                 "color": TriageColor.RED.value,
@@ -106,12 +111,9 @@ class TriageEngine:
 
         # Step 3: Perfusion check (Radial pulse / Capillary refill)
         perfusion_problems = []
-        if not radial_pulse_present:
+        if radial_pulse_present is not None and not radial_pulse_present:
             perfusion_problems.append("Radial pulse missing")
-        if capillary_refill_seconds is None:
-            if radial_pulse_present:
-                raise ValueError("capillary_refill_seconds is needed when the radial pulse is present")
-        elif capillary_refill_seconds > 2.0:
+        if capillary_refill_seconds is not None and capillary_refill_seconds > 2.0:
             perfusion_problems.append(f"Cap refill {capillary_refill_seconds}s (>2s)")
         if perfusion_problems:
             trace.append("Compromised perfusion: " + ", ".join(perfusion_problems) + ".")
@@ -123,10 +125,13 @@ class TriageEngine:
                 "trace": trace
             }
 
-        trace.append("Perfusion intact (radial pulse present, cap refill <= 2s).")
+        if radial_pulse_present is None or capillary_refill_seconds is None:
+            trace.append("Perfusion not fully checked.")
+        else:
+            trace.append("Perfusion intact (radial pulse present, cap refill <= 2s).")
 
         # Step 4: Mental status (Follows simple commands)
-        if not follows_commands:
+        if follows_commands is not None and not follows_commands:
             trace.append("Altered mental status: Cannot follow simple commands.")
             return {
                 "color": TriageColor.RED.value,
@@ -135,6 +140,9 @@ class TriageEngine:
                 "action": "Monitor neurological status, protect airway, position safely.",
                 "trace": trace
             }
+
+        if None in (respiratory_rate, radial_pulse_present, capillary_refill_seconds, follows_commands):
+            raise ValueError("RED cannot be ruled out: not every sign was checked")
 
         trace.append("Mental status intact: Can follow simple commands.")
         return {

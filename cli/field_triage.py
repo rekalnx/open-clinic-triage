@@ -155,15 +155,23 @@ def main():
     subparsers = parser.add_subparsers(dest="subcommand")
 
     # Triage command
-    sub_triage = subparsers.add_parser("triage", help="Run adult START triage")
+    sub_triage = subparsers.add_parser(
+        "triage", help="Run adult START triage",
+        description="Run adult START triage. One RED sign is enough for RED. YELLOW needs all four checks: "
+                    "breathing rate, pulse, capillary refill and simple commands."
+    )
     sub_triage.add_argument("--walk", action="store_true", help="Patient is ambulatory")
     sub_triage.add_argument("--no-breath", action="store_true", help="Patient is not breathing")
     sub_triage.add_argument("--airway-repositioned", action="store_true",
-                            help="Airway was opened by hand; add --no-breath if the patient still does not breathe")
-    sub_triage.add_argument("--rr", type=int, default=20, help="Respiration rate (bpm)")
-    sub_triage.add_argument("--no-pulse", action="store_true", help="Radial pulse absent")
-    sub_triage.add_argument("--cap", type=float, default=1.5, help="Capillary refill (seconds)")
-    sub_triage.add_argument("--confused", action="store_true", help="Cannot follow simple commands")
+                            help="Patient was not breathing, so the airway was opened by hand; add --no-breath if there is still no breathing")
+    sub_triage.add_argument("--rr", type=breaths, help="Respiration rate (breaths per minute)")
+    pulse = sub_triage.add_mutually_exclusive_group()
+    pulse.add_argument("--pulse", dest="pulse", action="store_const", const=True, help="Radial pulse present")
+    pulse.add_argument("--no-pulse", dest="pulse", action="store_const", const=False, help="Radial pulse absent")
+    sub_triage.add_argument("--cap", type=seconds, help="Capillary refill (seconds)")
+    mental = sub_triage.add_mutually_exclusive_group()
+    mental.add_argument("--follows-commands", dest="follows", action="store_const", const=True, help="Can follow simple commands")
+    mental.add_argument("--confused", dest="follows", action="store_const", const=False, help="Cannot follow simple commands")
 
     # Drug query
     sub_drug = subparsers.add_parser("drug", help="Query WHO Essential Medicines database")
@@ -185,13 +193,22 @@ def main():
     elif args.subcommand == "firstaid":
         query_firstaid(args.condition)
     elif args.subcommand == "triage":
+        checks = {
+            "--rr": args.rr, "--pulse or --no-pulse": args.pulse, "--cap": args.cap,
+            "--follows-commands or --confused": args.follows,
+        }
+        missing = [name for name, value in checks.items() if value is None]
+        red_sign = (args.pulse is False or args.follows is False or (args.cap or 0) > 2.0
+                    or (args.rr is not None and not 10 <= args.rr <= 30))
+        if missing and not (args.walk or args.no_breath or args.airway_repositioned or red_sign):
+            sub_triage.error("RED cannot be ruled out yet. Also check and add: " + ", ".join(missing))
         res = TriageEngine.start_triage(
             can_walk=args.walk,
             breathing=not args.no_breath,
             respiratory_rate=args.rr,
-            radial_pulse_present=not args.no_pulse,
+            radial_pulse_present=args.pulse,
             capillary_refill_seconds=args.cap,
-            follows_commands=not args.confused,
+            follows_commands=args.follows,
             airway_repositioned=args.airway_repositioned
         )
         print_result(res)

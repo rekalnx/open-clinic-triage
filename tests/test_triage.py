@@ -134,13 +134,13 @@ class TestTriageEngine(unittest.TestCase):
 class TestFieldCLI(unittest.TestCase):
     """Runs cli/field_triage.py the way a field worker does."""
 
-    def run_cli(self, *args, answers=()):
+    def run_cli(self, *args, answers=(), status=0):
         done = subprocess.run(
             [sys.executable, os.path.join(BASE_DIR, "cli", "field_triage.py"), *args],
             input="".join(a + "\n" for a in answers), stdout=subprocess.PIPE,
             stderr=subprocess.STDOUT, universal_newlines=True, timeout=30
         )
-        self.assertEqual(done.returncode, 0, done.stdout)
+        self.assertEqual(done.returncode, status, done.stdout)
         return done.stdout
 
     def test_interactive_breathing_resumes_after_repositioning_red(self):
@@ -184,6 +184,27 @@ class TestFieldCLI(unittest.TestCase):
         out = self.run_cli("interactive", answers=["n", "y", "20", "y", "nan", "inf", "2,5"])
         self.assertEqual(out.count("Please enter a number"), 2)
         self.assertIn("Cap refill 2.5s", out)
+
+    def test_triage_command_never_guesses_a_vital_sign(self):
+        normal = ["--rr", "20", "--pulse", "--cap", "1.5", "--follows-commands"]
+        self.assertIn("YELLOW (DELAYED", self.run_cli("triage", *normal))
+        for left_out in (normal[2:], normal[:2] + normal[3:], normal[:3] + normal[5:], normal[:5], []):
+            out = self.run_cli("triage", *left_out, status=2)
+            self.assertIn("RED cannot be ruled out yet", out)
+            self.assertNotIn("VERDICT", out)
+        for bad in ("nan", "inf", "-1", "fast"):
+            self.assertNotIn("VERDICT", self.run_cli("triage", *normal, "--cap=" + bad, status=2))
+            self.assertNotIn("VERDICT", self.run_cli("triage", *normal, "--rr=" + bad, status=2))
+
+    def test_triage_command_one_red_sign_is_enough(self):
+        for sign, reason in ((["--no-pulse"], "Radial pulse missing."), (["--cap", "2.5"], "Cap refill 2.5s"),
+                             (["--confused"], "Cannot follow"), (["--rr", "36"], "36 breaths/min")):
+            out = self.run_cli("triage", *sign)
+            self.assertIn("RED (IMMEDIATE", out)
+            self.assertIn(reason, out)
+            self.assertNotIn("intact", out)
+            self.assertNotIn("None", out)
+        self.assertIn("GREEN (MINOR", self.run_cli("triage", "--walk"))
 
     def test_triage_command_airway_repositioned(self):
         self.assertIn("RED (IMMEDIATE", self.run_cli("triage", "--airway-repositioned"))
