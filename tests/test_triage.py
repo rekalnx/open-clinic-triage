@@ -145,6 +145,25 @@ class TestFieldCLI(unittest.TestCase):
         out = self.run_cli("interactive", answers=["n", "n", "n"])
         self.assertIn("BLACK (DECEASED", out)
 
+    def test_interactive_unclear_answer_is_asked_again(self):
+        # "ya" is Indonesian for yes. It used to count as "no" and end in BLACK.
+        self.assertIn("GREEN (MINOR", self.run_cli("interactive", answers=["ya"]))
+        out = self.run_cli("interactive", answers=["", "yse", "y"])
+        self.assertEqual(out.count("Please answer y or n."), 2)
+        self.assertIn("GREEN (MINOR", out)
+
+    def test_interactive_missing_number_is_asked_again(self):
+        # A blank rate used to be read as 20 breaths/min.
+        out = self.run_cli("interactive", answers=["n", "y", "", "abc", "-4", "34.5", "34"])
+        self.assertEqual(out.count("Please enter a whole number"), 4)
+        self.assertIn("RED (IMMEDIATE", out)
+        self.assertIn("34 breaths/min", out)
+
+    def test_interactive_capillary_refill_rejects_nan(self):
+        out = self.run_cli("interactive", answers=["n", "y", "20", "n", "nan", "inf", "2,5"])
+        self.assertEqual(out.count("Please enter a number"), 2)
+        self.assertIn("Cap refill 2.5s", out)
+
     def test_triage_command_airway_repositioned(self):
         self.assertIn("RED (IMMEDIATE", self.run_cli("triage", "--airway-repositioned"))
         self.assertIn("BLACK (DECEASED", self.run_cli("triage", "--airway-repositioned", "--no-breath"))

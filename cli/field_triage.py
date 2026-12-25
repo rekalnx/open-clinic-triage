@@ -21,59 +21,77 @@ def load_json(filename: str):
     with open(path, "r", encoding="utf-8") as f:
         return json.load(f)
 
+def ask_yes_no(prompt: str) -> bool:
+    """Ask until the answer is clearly yes or no; a typo must never count as "no"."""
+    while True:
+        answer = input(prompt).strip().lower()
+        if answer in ("y", "yes", "ya"):
+            return True
+        if answer in ("n", "no", "tidak"):
+            return False
+        print("    Please answer y or n.")
+
+def breaths(text: str) -> int:
+    """A respiratory rate as typed. Raises ValueError if it cannot be used."""
+    value = int(text.strip())
+    if value < 0:
+        raise ValueError(text)
+    return value
+
+def seconds(text: str) -> float:
+    """A time in seconds as typed, 2.5 or 2,5. Raises ValueError if it cannot be used."""
+    value = float(text.strip().replace(",", "."))
+    if not 0 <= value < float("inf"):
+        raise ValueError(text)
+    return value
+
+def ask_number(prompt: str, convert, hint: str):
+    """Ask until the answer is a usable number; a missing vital sign is never guessed."""
+    while True:
+        try:
+            return convert(input(prompt))
+        except ValueError:
+            print(f"    Please enter {hint}.")
+
 def run_interactive_start():
     print("\n=======================================================")
     print("  OPEN-CLINIC-TRIAGE :: ADULT START DISASTER TRIAGE")
     print("=======================================================")
     
-    walk_input = input("[1] Can the patient walk? (y/n): ").strip().lower()
-    can_walk = walk_input in ["y", "yes"]
-    if can_walk:
+    if ask_yes_no("[1] Can the patient walk? (y/n): "):
         res = TriageEngine.start_triage(True, True, 20, True, 1.0, True)
         print_result(res)
         return
 
-    breath_input = input("[2] Is the patient breathing spontaneously? (y/n): ").strip().lower()
-    breathing = breath_input in ["y", "yes"]
-    
-    if not breathing:
-        reposition = input("    -> Reposition airway (head-tilt chin-lift). Breathing now? (y/n): ").strip().lower()
+    if not ask_yes_no("[2] Is the patient breathing spontaneously? (y/n): "):
+        resumed = ask_yes_no("    -> Reposition airway (head-tilt chin-lift). Breathing now? (y/n): ")
         # No other vitals have been taken yet, and the engine does not use them here.
         res = TriageEngine.start_triage(
-            can_walk=False, breathing=reposition in ["y", "yes"], respiratory_rate=0,
+            can_walk=False, breathing=resumed, respiratory_rate=0,
             radial_pulse_present=False, capillary_refill_seconds=0.0,
             follows_commands=False, airway_repositioned=True
         )
         print_result(res)
         return
 
-    rr_str = input("[3] Enter respiratory rate (breaths per minute): ").strip()
-    try:
-        rr = int(rr_str)
-    except ValueError:
-        rr = 20
-
+    rr = ask_number("[3] Enter respiratory rate (breaths per minute): ", breaths, "a whole number, for example 18")
     if rr > 30 or rr < 10:
         res = TriageEngine.start_triage(False, True, rr, True, 1.0, True)
         print_result(res)
         return
 
-    pulse_input = input("[4] Is the radial pulse present? (y/n): ").strip().lower()
-    pulse = pulse_input in ["y", "yes"]
-    
+    pulse = ask_yes_no("[4] Is the radial pulse present? (y/n): ")
+
     cap_refill = 1.0
     if not pulse:
-        cap_str = input("    -> Capillary refill time in seconds: ").strip()
-        try: cap_refill = float(cap_str)
-        except ValueError: cap_refill = 3.0
+        cap_refill = ask_number("    -> Capillary refill time in seconds: ", seconds, "a number, for example 1.5")
 
     if not pulse or cap_refill > 2.0:
         res = TriageEngine.start_triage(False, True, rr, pulse, cap_refill, True)
         print_result(res)
         return
 
-    cmd_input = input("[5] Can the patient follow simple commands? (e.g. 'squeeze my hand') (y/n): ").strip().lower()
-    follows_cmd = cmd_input in ["y", "yes"]
+    follows_cmd = ask_yes_no("[5] Can the patient follow simple commands? (e.g. 'squeeze my hand') (y/n): ")
 
     res = TriageEngine.start_triage(False, True, rr, pulse, cap_refill, follows_cmd)
     print_result(res)
