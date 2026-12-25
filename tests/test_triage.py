@@ -3,6 +3,7 @@ import unittest
 import os
 import sys
 import json
+import subprocess
 
 BASE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 sys.path.insert(0, BASE_DIR)
@@ -27,6 +28,18 @@ class TestTriageEngine(unittest.TestCase):
         )
         self.assertIn("BLACK", res["color"])
         self.assertEqual(res["priority_code"], 4)
+
+    def test_adult_start_breathing_resumes_after_repositioning_red(self):
+        # Normal vitals must not turn this into YELLOW.
+        res = TriageEngine.start_triage(
+            can_walk=False, breathing=True, respiratory_rate=20,
+            radial_pulse_present=True, capillary_refill_seconds=1.0,
+            follows_commands=True, airway_repositioned=True
+        )
+        self.assertIn("RED", res["color"])
+        self.assertEqual(res["priority_code"], 1)
+        self.assertIn("breathing resumed", " ".join(res["trace"]))
+        self.assertNotIn("20 breaths/min", " ".join(res["trace"]))
 
     def test_adult_start_tachypnea_red(self):
         res = TriageEngine.start_triage(
@@ -110,6 +123,32 @@ class TestTriageEngine(unittest.TestCase):
             trees = json.load(f)
             self.assertIn("decision_trees", trees)
             self.assertGreater(len(trees["decision_trees"]), 0)
+
+class TestFieldCLI(unittest.TestCase):
+    """Runs cli/field_triage.py the way a field worker does."""
+
+    def run_cli(self, *args, answers=()):
+        done = subprocess.run(
+            [sys.executable, os.path.join(BASE_DIR, "cli", "field_triage.py"), *args],
+            input="".join(a + "\n" for a in answers), stdout=subprocess.PIPE,
+            stderr=subprocess.STDOUT, universal_newlines=True, timeout=30
+        )
+        self.assertEqual(done.returncode, 0, done.stdout)
+        return done.stdout
+
+    def test_interactive_breathing_resumes_after_repositioning_red(self):
+        out = self.run_cli("interactive", answers=["n", "n", "y"])
+        self.assertIn("RED (IMMEDIATE", out)
+        self.assertIn("breathing resumed", out)
+
+    def test_interactive_still_not_breathing_black(self):
+        out = self.run_cli("interactive", answers=["n", "n", "n"])
+        self.assertIn("BLACK (DECEASED", out)
+
+    def test_triage_command_airway_repositioned(self):
+        self.assertIn("RED (IMMEDIATE", self.run_cli("triage", "--airway-repositioned"))
+        self.assertIn("BLACK (DECEASED", self.run_cli("triage", "--airway-repositioned", "--no-breath"))
+        self.assertIn("RED (IMMEDIATE", self.run_cli("triage", "--no-breath"))
 
 if __name__ == "__main__":
     unittest.main()

@@ -38,10 +38,12 @@ def run_interactive_start():
     
     if not breathing:
         reposition = input("    -> Reposition airway (head-tilt chin-lift). Breathing now? (y/n): ").strip().lower()
-        if reposition in ["y", "yes"]:
-            res = TriageEngine.start_triage(False, True, 24, True, 1.0, True, airway_repositioned=False)
-        else:
-            res = TriageEngine.start_triage(False, False, 0, False, 5.0, False, airway_repositioned=True)
+        # No other vitals have been taken yet, and the engine does not use them here.
+        res = TriageEngine.start_triage(
+            can_walk=False, breathing=reposition in ["y", "yes"], respiratory_rate=0,
+            radial_pulse_present=False, capillary_refill_seconds=0.0,
+            follows_commands=False, airway_repositioned=True
+        )
         print_result(res)
         return
 
@@ -137,6 +139,8 @@ def main():
     sub_triage = subparsers.add_parser("triage", help="Run adult START triage")
     sub_triage.add_argument("--walk", action="store_true", help="Patient is ambulatory")
     sub_triage.add_argument("--no-breath", action="store_true", help="Patient is not breathing")
+    sub_triage.add_argument("--airway-repositioned", action="store_true",
+                            help="Airway was opened by hand; add --no-breath if the patient still does not breathe")
     sub_triage.add_argument("--rr", type=int, default=20, help="Respiration rate (bpm)")
     sub_triage.add_argument("--no-pulse", action="store_true", help="Radial pulse absent")
     sub_triage.add_argument("--cap", type=float, default=1.5, help="Capillary refill (seconds)")
@@ -168,7 +172,8 @@ def main():
             respiratory_rate=args.rr,
             radial_pulse_present=not args.no_pulse,
             capillary_refill_seconds=args.cap,
-            follows_commands=not args.confused
+            follows_commands=not args.confused,
+            airway_repositioned=args.airway_repositioned
         )
         print_result(res)
 

@@ -39,6 +39,10 @@ class TriageEngine:
         """
         Executes adult START (Simple Triage and Rapid Treatment) algorithm.
         Standard protocol used by disaster responders worldwide.
+
+        Set ``airway_repositioned`` once the airway has been opened by hand
+        (head-tilt chin-lift). ``breathing`` is then the state after that:
+        True means breathing resumed (RED), False means it did not (BLACK).
         """
         trace = []
 
@@ -75,6 +79,17 @@ class TriageEngine:
                     "action": "Provide comfort measures if palliative; prioritize salvageable victims in mass casualty.",
                     "trace": trace
                 }
+
+        if airway_repositioned:
+            # RED whatever the other vitals are, so they are not looked at here.
+            trace.append("Patient was not breathing until the airway was repositioned; breathing resumed.")
+            return {
+                "color": TriageColor.RED.value,
+                "priority_code": 1,
+                "category": "Immediate",
+                "action": "Keep the airway open and watch breathing continuously; high risk of the airway blocking again.",
+                "trace": trace
+            }
 
         trace.append(f"Patient is breathing at {respiratory_rate} breaths/min.")
         if respiratory_rate > 30 or respiratory_rate < 10:
