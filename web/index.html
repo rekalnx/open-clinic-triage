@@ -238,8 +238,15 @@
       document.getElementById('panel-' + tab).classList.add('active');
     }
 
+    const STEPS = ['walk', 'breath', 'reposition', 'rr', 'perfusion', 'mental'];
     let answers = {};
     function setAnswer(key, val) {
+      // A changed answer makes every later answer, and the old colour, invalid.
+      STEPS.slice(STEPS.indexOf(key) + 1).forEach(step => {
+        delete answers[step];
+        document.getElementById('step-' + step).style.display = 'none';
+      });
+      document.getElementById('triage-result').style.display = 'none';
       answers[key] = val;
       evaluateTriage();
     }
