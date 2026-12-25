@@ -4,7 +4,7 @@
 > **Implements WHO Essential Medicine Protocols & START / JumpSTART Triage Algorithms. Zero Cloud. Zero Network Required.**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Tests: 9/9 Passing](https://img.shields.io/badge/tests-9%2F9%20passing-success.svg)](tests/)
+[![Tests: 22/22 Passing](https://img.shields.io/badge/tests-22%2F22%20passing-success.svg)](tests/)
 [![Offline: 100% Zero-Network](https://img.shields.io/badge/offline-100%25%20zero--network-brightgreen.svg)]()
 [![Standards: WHO%20%7C%20START](https://img.shields.io/badge/standards-WHO%20%7C%20START-orange.svg)]()
 
